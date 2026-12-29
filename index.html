@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Clinical establishment registration &amp; display kit · Open MSME</title>
+  <meta name="description" content="A state-first readiness checklist, renewal tracker and reception display boards for clinics, polyclinics and nursing homes in India, under the Clinical Establishments Act 2010 or the state's own law. Everything is checked against sources you confirm, and stays in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Clinical establishment registration &amp; display kit · Open MSME">
+  <meta property="og:description" content="Which law applies in your state, what the application asks for, when to renew, and the registration, rate-list and grievance boards for your reception wall.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">clinic registration</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Health · India</div>
+        <h1>Clinical establishment registration &amp; display kit</h1>
+        <p class="lede">Choose your state first. The kit shows which law applies there, what the application asks for and when the registration is due for renewal. It also prints the registration, rate-list and grievance boards for your reception. Every figure is one you check and confirm, and until you do, the output says <strong>DRAFT</strong>.</p>
+        <div class="who">
+          <span class="pill">Clinics · polyclinics · nursing homes</span>
+          <span class="pill reg">Clinical Establishments Act, 2010</span>
+          <span class="pill reg">State laws</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note bad" id="top-warning">
+        <strong>Read this first.</strong> The 2010 Act does not apply everywhere. Several states use their own law, and for a few the sources disagree. This kit never assumes the 2010 Act: it starts from your state and refuses a verdict until you confirm the law. It is a working aid, not legal advice. It registers nobody, and it makes nobody compliant.
+      </div>
+      <div class="note bad" id="load-error" hidden>
+        <strong>Your saved kit could not be opened.</strong> <span id="load-error-text"></span>
+        Nothing will be saved over it until you choose.
+        <div class="btnrow tight">
+          <button class="btn ghost" id="download-damaged" type="button">Download the damaged data</button>
+          <button class="btn primary" id="discard-damaged" type="button">Start fresh and discard it</button>
+        </div>
+      </div>
+      <div class="note bad" id="save-error" hidden><strong>Not saved.</strong> This browser refused to store the kit (private mode, or storage full). Export it from the Your data tab before you close the page.</div>
+
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="true">Readiness</button>
+        <button type="button" role="tab" id="tab-renew" aria-controls="panel-renew" aria-selected="false" tabindex="-1">Renewals</button>
+        <button type="button" role="tab" id="tab-boards" aria-controls="panel-boards" aria-selected="false" tabindex="-1">Display boards</button>
+        <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Your data</button>
+      </div>
+
+      <!-- ===================== READINESS ===================== -->
+      <section id="panel-ready" role="tabpanel" aria-labelledby="tab-ready" class="panel">
+        <div class="cols calc">
+          <section class="card" id="ready-inputs">
+            <h2>1 · Your state and type</h2>
+            <div class="row2">
+              <div class="field">
+                <label for="w-state">State or union territory</label>
+                <select id="w-state"></select>
+              </div>
+              <div class="field">
+                <label for="w-type">Type of establishment</label>
+                <select id="w-type"></select>
+              </div>
+            </div>
+            <div id="regime" class="regime" aria-live="polite"></div>
+
+            <h2 class="sec">2 · The law and the registering authority</h2>
+            <div id="law-box"></div>
+          </section>
+
+          <section class="card sticky" id="verdict-card">
+            <h2>Readiness</h2>
+            <div class="result-primary" id="verdict" data-status="none">
+              <div class="k" id="v-status">No verdict</div>
+              <div class="v small" id="v-head">Choose your state first</div>
+              <div class="sub" id="v-ctx"></div>
+            </div>
+            <div id="v-gaps" aria-live="polite"></div>
+            <p class="fine warn">This counts your answers against <strong>your</strong> checklist. It does not register you and makes nobody compliant: the registering authority decides.</p>
+            <div class="btnrow"><button class="btn ghost" id="print-ready" type="button">Print the checklist</button></div>
+          </section>
+        </div>
+
+        <section class="card" id="ready-items">
+          <h2>3 · Checklist</h2>
+          <p class="fine">The items for your type of establishment. Items filled in from the national forms and the charter carry their source. Add what your authority's current form and the minimum standards for your category ask for, then compare the whole list with them and confirm at the bottom.</p>
+          <div id="items"></div>
+          <h3 class="sub">Add an item</h3>
+          <div class="row3">
+            <div class="field wide">
+              <label for="ni-text">What is needed</label>
+              <textarea id="ni-text" rows="2" placeholder="e.g. a requirement copied from your category's minimum standard"></textarea>
+            </div>
+            <div class="field">
+              <label for="ni-kind">Kind</label>
+              <select id="ni-kind">
+                <option value="form">Particulars the form asks for</option>
+                <option value="standard">Minimum standard</option>
+                <option value="display">What must be displayed</option>
+                <option value="other">Other duty</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ni-type">Applies to</label>
+              <select id="ni-type"></select>
+            </div>
+            <div class="field">
+              <label for="ni-src">Where it comes from</label>
+              <input type="text" id="ni-src" autocomplete="off" placeholder="form, standard or notification, with its date">
+            </div>
+          </div>
+          <div class="btnrow tight"><button class="btn ghost" id="ni-add" type="button">+ Add item</button></div>
+          <p class="bad-text" id="ni-err" role="alert"></p>
+
+          <h3 class="sub">Compare the list, then confirm it</h3>
+          <div id="list-box"></div>
+        </section>
+
+        <section class="card" id="ready-fees">
+          <h2>4 · Fees</h2>
+          <p class="fine warn">Fees are set by each state and change. This tool states none. Type each fee from your state's current notification or portal, in rupees, with its source. A fee left blank is reported as a gap, never read as zero.</p>
+          <div id="fees"></div>
+          <div class="btnrow tight"><button class="btn ghost" id="fee-add" type="button">+ Add a fee</button></div>
+        </section>
+      </section>
+
+      <!-- ===================== RENEWALS ===================== -->
+      <section id="panel-renew" role="tabpanel" aria-labelledby="tab-renew" class="panel" hidden>
+        <section class="card">
+          <h2 id="cert-form-title">Add a certificate</h2>
+          <p class="fine">Copy each date from the certificate itself. The tool does not work out the end date for you.</p>
+          <div class="row2">
+            <div class="field"><label for="c-name">Establishment name</label><input type="text" id="c-name" autocomplete="off"></div>
+            <div class="field"><label for="c-no">Registration number <span class="hint">as printed</span></label><input type="text" id="c-no" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="c-addr">Address</label><input type="text" id="c-addr" autocomplete="off"></div>
+          <div class="row3">
+            <div class="field"><label for="c-state">State or union territory</label><select id="c-state"></select></div>
+            <div class="field"><label for="c-type">Type</label><select id="c-type"></select></div>
+            <div class="field"><label for="c-kind">Registration</label>
+              <select id="c-kind">
+                <option value="provisional">Provisional</option>
+                <option value="permanent">Permanent</option>
+                <option value="other">Other (as the state's law calls it)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="c-issued">Issued on <span class="hint">optional</span></label><input type="date" id="c-issued"></div>
+            <div class="field"><label for="c-valid">Valid until <span class="hint">required</span></label><input type="date" id="c-valid"></div>
+          </div>
+          <div class="btnrow tight">
+            <button class="btn primary" id="c-save" type="button">Save certificate</button>
+            <button class="btn ghost" id="c-cancel" type="button" hidden>Cancel edit</button>
+          </div>
+          <p class="bad-text" id="c-err" role="alert"></p>
+        </section>
+
+        <section class="card">
+          <h2>Your certificates</h2>
+          <p class="fine" id="today-line"></p>
+          <div id="cert-list"></div>
+          <div class="btnrow">
+            <button class="btn ghost" id="ics" type="button">Add reminders to my calendar (.ics)</button>
+          </div>
+          <p class="fine">The calendar file gets a reminder 14 days and 1 day before each renewal date, plus one on the expiry date. You open it in your own calendar app. This tool sends no message, email or SMS.</p>
+          <p class="fine" id="ics-msg" role="status"></p>
+        </section>
+
+        <section class="card">
+          <h2>Renewal rules by state</h2>
+          <p class="fine">When a renewal is due depends on the state's law. A rule counts only once you record its source and confirm it; until then each date above is marked DRAFT.</p>
+          <div id="rules"></div>
+        </section>
+      </section>
+
+      <!-- ===================== BOARDS ===================== -->
+      <section id="panel-boards" role="tabpanel" aria-labelledby="tab-boards" class="panel" hidden>
+        <section class="card" id="board-edit">
+          <h2>Board details</h2>
+          <div class="row2">
+            <div class="field"><label for="b-name">Establishment name</label><input type="text" id="b-name" autocomplete="off"></div>
+            <div class="field"><label for="b-addr">Address</label><input type="text" id="b-addr" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="b-which-l">Board</span>
+            <div class="seg" role="group" aria-labelledby="b-which-l">
+              <button type="button" data-board="registration" aria-pressed="true">Registration</button>
+              <button type="button" data-board="rates" aria-pressed="false">Rate list</button>
+              <button type="button" data-board="grievance" aria-pressed="false">Grievances &amp; patients' rights</button>
+            </div>
+          </div>
+
+          <div id="be-registration">
+            <div class="field"><label for="b-cert">Certificate to show</label><select id="b-cert"></select></div>
+            <p class="fine">The registration number, dates and kind come from the Renewals tab, and the law and authority from the Readiness tab. Correct them there.</p>
+          </div>
+
+          <div id="be-rates" hidden>
+            <div class="field"><label for="b-rate-local">Heading "Rate list" in the local language</label><input type="text" id="b-rate-local" autocomplete="off" placeholder="type it yourself: this tool does not translate"></div>
+            <div id="rate-rows"></div>
+            <div class="btnrow tight"><button class="btn ghost" id="rate-add" type="button">+ Add a service</button></div>
+            <div id="rate-errs" role="alert"></div>
+          </div>
+
+          <div id="be-grievance" hidden>
+            <div class="row2">
+              <div class="field"><label for="g-officer">Grievance redressal officer</label><input type="text" id="g-officer" autocomplete="off"></div>
+              <div class="field"><label for="g-phone">Officer's phone</label><input type="text" id="g-phone" autocomplete="off" inputmode="tel"></div>
+              <div class="field"><label for="g-email">Officer's email <span class="hint">optional</span></label><input type="text" id="g-email" autocomplete="off" inputmode="email"></div>
+              <div class="field"><label for="g-hours">When to reach them <span class="hint">optional</span></label><input type="text" id="g-hours" autocomplete="off"></div>
+              <div class="field"><label for="g-reply">Your reply time <span class="hint">your own commitment</span></label><input type="text" id="g-reply" autocomplete="off"></div>
+              <div class="field"><label for="g-auth">Registering authority</label><input type="text" id="g-auth" autocomplete="off"></div>
+            </div>
+            <div class="field"><label for="g-authc">Registering authority's address and phone</label><input type="text" id="g-authc" autocomplete="off"></div>
+            <div class="field"><label for="g-local">The same details in the local language</label><textarea id="g-local" rows="3" placeholder="type it yourself: this tool does not translate"></textarea></div>
+            <fieldset class="rights">
+              <legend>Patients' rights to print <span class="hint">short wording of the NCCE charter, updated 23 Aug 2021</span></legend>
+              <div id="rights"></div>
+              <div class="btnrow tight"><button class="btn ghost" id="rights-all" type="button">Tick all</button><button class="btn ghost" id="rights-none" type="button">Untick all</button></div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="card" id="board-out">
+          <h2 class="boardh">Preview <span class="hint">A4, as it prints</span></h2>
+          <div class="a4-scroll" tabindex="0" role="region" aria-label="Board preview">
+            <div class="a4" id="board-preview"></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="print-board" type="button">Print this board</button>
+          </div>
+          <p class="bad-text" id="print-msg" role="status"></p>
+        </section>
+      </section>
+
+      <!-- ===================== DATA ===================== -->
+      <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" class="panel" hidden>
+        <section class="card">
+          <h2>Your data</h2>
+          <p>The kit is saved in this browser's local storage on this device, and nowhere else. The page makes no network requests. Anyone who uses this browser profile, or gets a file you export, can read what you entered.</p>
+          <p>Another device, or another browser on this one, does not see it. Two tabs of this browser share it. To move the kit, or keep a copy, export it and import the file elsewhere.</p>
+          <div class="btnrow">
+            <button class="btn ghost" id="export" type="button">Export the kit (JSON)</button>
+            <label class="btn ghost filelabel" for="import">Import a kit</label>
+            <input type="file" id="import" accept="application/json,.json" class="sr">
+            <button class="btn ghost" id="reset-all" type="button">Clear everything</button>
+          </div>
+          <p class="fine" id="data-msg" role="status"></p>
+        </section>
+        <section class="card prose">
+          <h2>Related Open MSME tools</h2>
+          <ul>
+            <li><a href="https://sreenivas-sadhu-prabhakara.github.io/bio-medical-waste-manifest-tracker/">Bio-medical waste manifest tracker</a>: the waste authorisation and records the application asks about.</li>
+            <li><a href="https://sreenivas-sadhu-prabhakara.github.io/clinic-token-queue-board/">Clinic token &amp; queue board</a>: the other screen in your waiting area.</li>
+            <li><a href="https://sreenivas-sadhu-prabhakara.github.io/pcpndt-form-f-register-monthly/">PCPNDT Form F register</a>: for a clinic with ultrasound.</li>
+            <li><a href="https://sreenivas-sadhu-prabhakara.github.io/abha-linked-solo-clinic-emr/">ABHA-linked solo clinic EMR</a>: patient records.</li>
+          </ul>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "clinical-establishments-act-registration",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
