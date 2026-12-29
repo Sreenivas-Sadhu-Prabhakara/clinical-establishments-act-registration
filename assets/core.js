@@ -24,7 +24,7 @@
   var INTL = /^\d{1,3}(,\d{3})+$/;
   function parseRupees(text) {
     var raw = str(text).trim();
-    var s = raw.replace(/^(₹|rs\.?|inr)\s*/i, "").replace(/\s+/g, "");
+    var s = raw.replace(/^(₹|rs\.?|inr)\s*/i, ""); // a space inside is refused, not stripped: "500 600" is not ₹5,00,600
     if (s === "") return { paise: null, empty: true, error: null };
     var m = /^(\d[\d,]*)(?:\.(\d*))?$/.exec(s);
     if (!m) return { paise: null, empty: false, error: "“" + raw + "” is not an amount in rupees. Use digits, an optional decimal point and at most two decimals." };
@@ -182,6 +182,9 @@
       else if (f.error) gaps.push("Fee “" + f.fee.label + "”: " + f.error);
       else if (!f.fee.confirmed || confirmErrors(f.fee, today, FEE_FIELDS).length) gaps.push("Fee “" + f.fee.label + "” is not confirmed against its source.");
     });
+    // Confirmed sources are not a ready clinic: the green verdict waits until every item is Ready or Not applicable.
+    if (count.notReady) gaps.push(count.notReady + " checklist item" + (count.notReady === 1 ? " is" : "s are") + " marked Not ready.");
+    if (count.open) gaps.push(count.open + " checklist item" + (count.open === 1 ? " is" : "s are") + " not answered yet.");
 
     var n = items.length - count.na;
     var headline = items.length === 0 ? "No checklist items" :

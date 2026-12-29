@@ -216,7 +216,7 @@
 
   function renderVerdict() {
     var v = C.readiness({ stateCode: S.wizard.state, typeId: S.wizard.type, profile: S.profiles[S.wizard.state], today: today() });
-    var LBL = { none: "No verdict", blocked: "Blocked", draft: "DRAFT: not yet checked", checked: "Checked against your confirmed sources" };
+    var LBL = { none: "No verdict", blocked: "Blocked", draft: "DRAFT: not finished", checked: "Checked against your confirmed sources" };
     $("verdict").setAttribute("data-status", v.status);
     $("v-status").textContent = LBL[v.status];
     $("v-head").textContent = v.headline;

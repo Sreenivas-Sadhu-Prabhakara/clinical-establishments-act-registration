@@ -86,11 +86,12 @@ test("editing a confirmed value withdraws the confirmation; re-typing the same v
   assert.equal(C.edit(fee, "source", "other").confirmed, false);
 });
 
-test("everything confirmed reads 'checked' with counts, never 'compliant' or 'registered'", () => {
+test("everything confirmed and answered reads 'checked' with counts, never 'compliant' or 'registered'", () => {
   const p = confirmedCentral();
+  p.items.forEach((i, n) => { i.answer = n === 0 ? "na" : "ready"; });
   const v = C.readiness({ stateCode: "UP", typeId: "clinic", profile: p, today: TODAY });
   assert.equal(v.status, "checked", v.gaps.join(" | "));
-  assert.match(v.headline, /^0 of \d+ items ready, \d+ not answered$/);
+  assert.match(v.headline, /^\d+ of \d+ items ready$/);
   assert.doesNotMatch(JSON.stringify(v), /compliant|registered under|eligible/i);
 });
 
@@ -317,4 +318,25 @@ test("every seeded item and figure names a source this tool read", () => {
 test("today is the device's local date at the moment of asking", () => {
   assert.equal(C.todayISO(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
   assert.equal(C.todayISO(new Date(2027, 0, 1, 0, 1)), "2027-01-01");
+});
+
+/* Found in review ----------------------------------------------------------------------------- */
+
+test("confirmed sources with items not ready or not answered stay a draft, never the green verdict", () => {
+  const p = confirmedCentral();
+  const items = p.items.filter((i) => C.applies(i, "clinic"));
+  items.forEach((i, n) => { i.answer = n < 3 ? "ready" : n < 5 ? "not-ready" : ""; });
+  const v = C.readiness({ stateCode: "UP", typeId: "clinic", profile: p, today: TODAY });
+  assert.equal(v.status, "draft", "3 ready, 2 not ready, the rest unanswered read as checked");
+  assert.ok(v.gaps.includes("2 checklist items are marked Not ready."), v.gaps.join(" | "));
+  assert.ok(v.gaps.includes((items.length - 5) + " checklist items are not answered yet."), v.gaps.join(" | "));
+});
+
+test("a space inside an amount is refused, not stripped", () => {
+  for (const bad of ["1 5", "500 600", "1 500"]) {
+    const r = C.parseRupees(bad);
+    assert.equal(r.paise, null, bad + " read as " + r.paise + " paise");
+    assert.ok(r.error.includes(bad), r.error);
+  }
+  assert.equal(C.parseRupees("  ₹ 1,500  ").paise, 150000);
 });

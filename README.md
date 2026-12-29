@@ -30,7 +30,8 @@ Philippines**.
    - a placeholder for your category's minimum standards.
 
    You answer each item Ready, Not ready or Not applicable, and add your state's own items. The verdict
-   counts your answers, with every open gap listed. An empty list is reported as a gap, never as
+   counts your answers, with every open gap listed, and stays a draft while any item is Not ready or
+   unanswered. An empty list is reported as a gap, never as
    "nothing required".
 2. **Renewals.** Enter each certificate with its valid-until date, copied from the certificate. The kit
    shows, with today's date on this device:
